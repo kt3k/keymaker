@@ -134,7 +134,7 @@ test('an existing secret is not overwritten without asking', async () => {
   await fakeGitHub(state);
   await page.goto(`${ORIGIN}/random/?repo=o/r&names=TOKEN&format=hex`);
   await click('Make');
-  await click('Go on without a backup (if you can make a new value)');
+  await click('Go on without checking a backup');
   await page.getByLabel('Token').fill('github_pat_x');
   await click('Store');
   await page.getByText('These secrets already exist: TOKEN').waitFor();
@@ -142,6 +142,14 @@ test('an existing secret is not overwritten without asking', async () => {
   await click('Overwrite');
   await page.getByRole('heading', { name: 'Done' }).waitFor();
   assert.match(state.secrets.TOKEN, /^[0-9a-f]{64}$/);
+});
+
+test('android: the backup can be skipped', async () => {
+  await page.goto(`${ORIGIN}/android/?app=Demo`);
+  await click('Make');
+  await click('Go on without checking a backup');
+  await page.getByText('3. Store in GitHub').waitFor();
+  nothingSent();
 });
 
 test('by hand, without a repository or any request', async () => {

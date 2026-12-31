@@ -13,8 +13,6 @@ export interface Kind {
   id: 'android' | 'random';
   /** Default secret names, in the order in which `make` takes them. */
   names: string[];
-  /** Whether losing the value hurts, so that the backup cannot be skipped. */
-  backupRequired: boolean;
   make(names: string[], options: Record<string, string>): Promise<Made>;
 }
 
@@ -27,7 +25,6 @@ export const kinds: Record<Kind['id'], Kind> = {
       'ANDROID_KEY_ALIAS',
       'ANDROID_KEY_PASSWORD',
     ],
-    backupRequired: true,
     async make(names, { app }) {
       const alias = 'upload';
       // Hex: a leading "-" or a symbol could trip a command line.
@@ -43,7 +40,6 @@ export const kinds: Record<Kind['id'], Kind> = {
   random: {
     id: 'random',
     names: ['MY_SECRET'],
-    backupRequired: false,
     async make(names, { format }) {
       const b = randomBytes(32);
       const value = format === 'hex' ? toHex(b) : format === 'base64' ? toBase64(b) : toBase64Url(b);

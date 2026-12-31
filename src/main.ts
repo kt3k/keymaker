@@ -205,10 +205,10 @@ function maker(kind: Kind) {
       },
     });
     section(
-      t('2. 控えを保存する', '2. Save a backup'),
+      t('2. 控えを保存する(任意)', '2. Save a backup (optional)'),
       h('p', { class: 'warn' }, t(
-        'このページを閉じると、作った値は二度と取り出せません。控えには秘密の値がそのまま入っています。パスワード管理アプリなど、安全な場所に置いてください。',
-        'Once you close this page, the values are gone for good. The backup holds them in plain text, so keep it somewhere safe, such as a password manager.',
+        'このページを閉じると、作った値は二度と取り出せません。GitHub に入れた値も、あとから読み出せません。ほかでも使う値なら、控えを保存してください。控えには秘密の値がそのまま入っています。パスワード管理アプリなど、安全な場所に置いてください。',
+        'Once you close this page, the values are gone for good, and GitHub never shows a stored secret again. Save a backup if you need them anywhere else. It holds them in plain text, so keep it somewhere safe, such as a password manager.',
       )),
       h(
         'div',
@@ -223,12 +223,10 @@ function maker(kind: Kind) {
       field(
         t('保存した控えを選んで確かめる', 'Pick the saved backup to check it'),
         picker,
-        t('ファイルはどこにも送りません。中身が合えば次へ進みます。', 'The file is not sent anywhere. If it matches, you can go on.'),
+        t('ファイルはどこにも送りません。中身が合えば次へ進みます。', 'The file is not sent anywhere. If it matches, you go on to the next step.'),
       ),
       result,
-      kind.backupRequired
-        ? ''
-        : button(t('控えなしで進む(作り直せる値のとき)', 'Go on without a backup (if you can make a new value)'), next),
+      button(t('控えを確かめずに進む', 'Go on without checking a backup'), next),
       android
         ? h(
             'p',
