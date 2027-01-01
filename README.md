@@ -1,45 +1,45 @@
 # Keymaker
 
-鍵やパスワードをブラウザの中だけで作り、GitHub Actions の Secrets に入れる Web ページ。
+A web page that makes keys and passwords inside your browser and stores them in GitHub Actions Secrets.
 
 **https://kt3k.github.io/keymaker/**
 
-- [ランダムな文字列](https://kt3k.github.io/keymaker/random/): 32 バイトの乱数
-- [Android のアップロード鍵](https://kt3k.github.io/keymaker/android/): Google Play に出すアプリの署名に使う鍵
+- [Random string](https://kt3k.github.io/keymaker/random/): 32 random bytes
+- [Android upload key](https://kt3k.github.io/keymaker/android/): the key that signs apps for Google Play
 
-サーバーはなく、作った値は GitHub の公開鍵で暗号化してから送ります。考え方は [idea.md](idea.md) にあります。
+There is no server. Values are encrypted with GitHub's public key before they are sent. The design notes are in [idea.md](idea.md) (Japanese).
 
-> 自動登録は試験中です。うまくいかないときは、「手動」タブから値をコピーして GitHub の画面に貼ってください。
+> Automatic storing is experimental. If it does not work, open the "By hand" tab, copy the values and paste them into GitHub.
 
-## 入力済みのリンクを作る
+## Pre-filled links
 
-URL に項目を付けると、入力済みの画面が開きます。ほかの人に登録を頼むときや、AI のコーディングセッションから人に頼むときに使えます。作った値は、リンクを渡した側には見えません。
+Add parameters to the URL to open the page with the form filled in. This is handy when you ask someone else to register a secret, or when an AI coding session asks you to. Whoever made the link never sees the value.
 
-| 項目 | 内容 | 使えるページ |
+| Parameter | Meaning | Pages |
 |---|---|---|
-| `repo` | 登録先のリポジトリ(`owner/repo`) | 両方 |
-| `names` | Secret の名前。Android では4つをカンマで区切る | 両方 |
-| `format` | `base64url`(既定)、`base64`、`hex` | `/random/` |
-| `app` | アプリ名。証明書の名前になり、公開される | `/android/` |
-| `lang` | `ja` か `en`。なければブラウザの設定に合わせる | 両方 |
+| `repo` | Repository to store the secret in (`owner/repo`) | both |
+| `names` | Secret name. For Android, four names separated by commas | both |
+| `format` | `base64url` (default), `base64` or `hex` | `/random/` |
+| `app` | App name. It becomes the certificate's name, which is public | `/android/` |
+| `lang` | `en` or `ja`. Defaults to the browser's language | both |
 
-どれも省けます。空白や日本語は URL エンコードしてください。**URL に秘密の値を入れないでください。**
+All of them are optional. URL-encode spaces and non-ASCII characters. **Never put a secret value in the URL.**
 
-Secret の名前に使えるのは英数字と `_` だけです。数字や `GITHUB_` では始められません。
+Secret names may contain only letters, digits and `_`, and cannot start with a digit or `GITHUB_`.
 
-## 実例
+## Examples
 
-`owner/repo` は自分のリポジトリに置き換えてください。
+Replace `owner/repo` with your own repository.
 
-### セッションの署名キー
+### Session signing key
 
 ```
 https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=SESSION_SECRET
 ```
 
-デプロイのときに、Actions からサーバーの環境変数へ渡します。ほかで使わない値なら、控えは要りません。
+Pass it from Actions to your server's environment when you deploy. If nothing else uses the value, you don't need a backup.
 
-### 定期実行から自分の API を呼ぶための合言葉
+### Shared secret for calling your own API on a schedule
 
 ```
 https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=CRON_SECRET&format=hex
@@ -58,55 +58,55 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
 ```
 
-API の側にも同じ値が要ります。デプロイのときに Actions から渡すか、控えから写してください。
+Your API needs the same value. Pass it from Actions when you deploy, or copy it from the backup.
 
-### データを暗号化するキー(AES-256)
+### Data encryption key (AES-256)
 
 ```
 https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=ENCRYPTION_KEY&format=base64
 ```
 
-Base64 を戻すと、ちょうど 32 バイトになります。**なくすとデータを復号できなくなるので、必ず控えを保存してください。** GitHub に入れた値は、あとから読み出せません。
+It decodes to exactly 32 bytes. **Save the backup: if you lose this key, you cannot decrypt your data.** GitHub never shows a stored secret again.
 
-### Webhook の secret
+### Webhook secret
 
 ```
 https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=WEBHOOK_SECRET&format=hex
 ```
 
-送る側の設定画面にも同じ値を貼るので、控えを保存しておきます。
+Save the backup, because you also have to paste the value into the sender's settings.
 
-### Android のアップロード鍵
+### Android upload key
 
 ```
 https://kt3k.github.io/keymaker/android/?repo=owner/repo&app=My%20App
 ```
 
-`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` の4つを登録します。署名するワークフローの例は、登録が終わると画面に出ます。
+This stores four secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. When it is done, the page shows an example workflow step that signs your app.
 
-名前を変えるときは、この順に並べます。
+To use other names, list them in the same order:
 
 ```
 https://kt3k.github.io/keymaker/android/?repo=owner/repo&app=My%20App&names=KEYSTORE,STORE_PASSWORD,KEY_ALIAS,KEY_PASSWORD
 ```
 
-### AI のコーディングセッションから頼む
+### Requests from an AI coding session
 
-`CLAUDE.md` や `AGENTS.md` に次のように書いておくと、AI が値を見ずに、人へ登録を頼めます。
+Put this in `CLAUDE.md` or `AGENTS.md`, and the AI can ask you to register a secret without seeing its value:
 
 ```markdown
-新しいランダムな秘密の値が要るときは、自分で作らず、次のリンクを渡して登録を頼むこと。
-https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=<Secret の名前>
-値は聞かないこと。「できた」と返事が来たら、その名前の Secret を使うこと。
+When you need a new random secret, do not generate it yourself. Give me this link and ask me to register it:
+https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=<SECRET_NAME>
+Never ask for the value. Once I say it is done, use the secret by its name.
 ```
 
-## リンクを受け取ったら
+## If someone sends you a link
 
-画面に出る**登録先のリポジトリが自分のものか**を確かめてから進めてください。
+Check that **the repository shown on the page is yours** before you go on.
 
-## 開発
+## Development
 
-Node.js 22.18 以上が要ります。`npm test` には Java(`keytool`、`jarsigner`)と OpenSSL も要ります。
+You need Node.js 22.18 or later. `npm test` also needs Java (`keytool`, `jarsigner`) and OpenSSL.
 
 ```
 npm ci
@@ -116,4 +116,4 @@ npx playwright install chromium
 npm run build && npm run e2e
 ```
 
-`main` に push すると、テストが通ったときだけ GitHub Pages に公開されます。
+A push to `main` is published to GitHub Pages once the tests pass.
