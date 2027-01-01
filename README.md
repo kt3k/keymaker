@@ -13,7 +13,7 @@ There is no server. Values are encrypted with GitHub's public key before they ar
 
 ## Pre-filled links
 
-Add parameters to the URL to open the page with the form filled in. This is handy when you ask someone else to register a secret, or when an AI coding session asks you to. Whoever made the link never sees the value.
+Add parameters to the URL to open the page with the form filled in. This is handy when you ask someone else to register a secret, or when an AI coding agent asks you to. Whoever made the link never sees the value.
 
 | Parameter | Meaning | Pages |
 |---|---|---|
@@ -90,14 +90,14 @@ To use other names, list them in the same order:
 https://kt3k.github.io/keymaker/android/?repo=owner/repo&app=My%20App&names=KEYSTORE,STORE_PASSWORD,KEY_ALIAS,KEY_PASSWORD
 ```
 
-### Requests from an AI coding session
+### With an AI coding agent
 
-Put this in `CLAUDE.md` or `AGENTS.md`, and the AI can ask you to register a secret without seeing its value:
+Paste this prompt into your session, changing the first line to fit your task. You register the secret yourself, so its value never appears in the conversation.
 
-```markdown
-When you need a new random secret, do not generate it yourself. Give me this link and ask me to register it:
-https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=<SECRET_NAME>
-Never ask for the value. Once I say it is done, use the secret by its name.
+```
+Add cookie-based sessions to this app, signed with a SESSION_SECRET that the deploy workflow passes from GitHub Actions Secrets.
+Do not generate the secret or ask me for its value. Instead, give me this link with owner/repo replaced by this repository, and wait until I say it is registered:
+https://kt3k.github.io/keymaker/random/?repo=owner/repo&names=SESSION_SECRET
 ```
 
 ## If someone sends you a link
