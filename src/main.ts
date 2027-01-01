@@ -43,8 +43,8 @@ function home() {
     header(
       t('秘密の値を、手元で作る', 'Make secrets where you are'),
       t(
-        '鍵やパスワードをブラウザの中で作り、GitHub Actions の Secrets に入れます。スマホだけで終わります。',
-        'Make keys and passwords inside your browser and store them in GitHub Actions Secrets. A phone is enough.',
+        '鍵やパスワードをブラウザの中で作り、GitHub Actions の Secrets に入れます。',
+        'Make keys and passwords inside your browser and store them in GitHub Actions Secrets.',
       ),
     ),
     card(
