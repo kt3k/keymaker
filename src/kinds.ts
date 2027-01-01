@@ -50,8 +50,8 @@ export const kinds: Record<Kind['id'], Kind> = {
 
 export function backupText(repo: string, secrets: Secret[]): string {
   return [
-    '# Keymaker backup / 控え',
-    '# Keep this file private. / 他人に見せないでください。',
+    '# Keymaker backup',
+    '# Keep this file private.',
     ...(repo ? [`# ${repo}`] : []),
     `# ${new Date().toISOString()}`,
     ...secrets.map((s) => `${s.name}=${s.value}`),

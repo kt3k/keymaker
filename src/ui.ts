@@ -1,8 +1,3 @@
-const asked = new URLSearchParams(location.search).get('lang');
-export const lang: 'ja' | 'en' =
-  asked === 'ja' || asked === 'en' ? asked : navigator.language.startsWith('ja') ? 'ja' : 'en';
-export const t = (ja: string, en: string): string => (lang === 'ja' ? ja : en);
-
 type Child = Node | string | null | false;
 type Props = Record<string, string | boolean | ((e: Event) => void)>;
 
@@ -46,7 +41,7 @@ export function copyButton(text: string, value: () => string) {
     } catch {
       ok = false;
     }
-    b.textContent = ok ? t('コピーしました', 'Copied') : t('コピーできませんでした', 'Could not copy');
+    b.textContent = ok ? 'Copied' : 'Could not copy';
     await new Promise((done) => setTimeout(done, 1200));
     b.textContent = text;
   });

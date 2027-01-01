@@ -27,7 +27,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 system-ui, sans-serif; }
 main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
-nav { display: flex; justify-content: space-between; align-items: center; }
 .brand { font-family: Georgia, serif; font-size: 1.2rem; font-weight: bold; text-decoration: none; }
 h1 { font-size: 1.5rem; line-height: 1.35; margin: 1.5rem 0 0; }
 h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }

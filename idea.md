@@ -126,7 +126,7 @@ ASN.1、証明書、PKCS12 の組み立ては小さく自作し(`src/der.ts`、`
 - Secrets の名前の変更
 - 秘密でない項目を、URL で入力済みにする。例: `/random/?repo=owner/repo&names=WEBHOOK_SECRET&format=hex`、`/android/?repo=owner/repo&app=My%20App`(`names` はカンマ区切り)
 - Android では、GitHub Actions の設定例(鍵を戻して署名するところ)
-- 日本語と英語
+- 画面は英語だけ
 
 作らない:
 

@@ -21,7 +21,6 @@ Add parameters to the URL to open the page with the form filled in. This is hand
 | `names` | Secret name. For Android, four names separated by commas | both |
 | `format` | `base64url` (default), `base64` or `hex` | `/random/` |
 | `app` | App name. It becomes the certificate's name, which is public | `/android/` |
-| `lang` | `en` or `ja`. Defaults to the browser's language | both |
 
 All of them are optional. URL-encode spaces and non-ASCII characters. **Never put a secret value in the URL.**
 
