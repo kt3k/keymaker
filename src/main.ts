@@ -57,6 +57,7 @@ function home() {
       t('Android のアップロード鍵', 'Android upload key'),
       t('Google Play に出すアプリの署名に使う鍵', 'The key that signs apps for Google Play'),
     ),
+    h('p', {}, link('https://github.com/kt3k/keymaker/blob/main/README.md#examples', t('使い方の実例(英語)', 'Examples of what to use it for'))),
     footer(),
   );
 }

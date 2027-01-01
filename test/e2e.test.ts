@@ -95,6 +95,7 @@ async function fakeGitHub(state: { secrets: Record<string, string>; revoked: boo
 
 test('home leads to both pages', async () => {
   await page.goto(ORIGIN);
+  assert.match((await page.getByRole('link', { name: 'Examples' }).getAttribute('href'))!, /README\.md#examples$/);
   await page.getByText('Android upload key').click();
   await page.getByRole('heading', { name: 'Make an Android upload key' }).waitFor();
   nothingSent();
